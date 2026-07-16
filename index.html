@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Smart Parking Management Simulation</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Simulation &amp; Modeling Demonstration</p>
+          <h1>Smart Parking Management</h1>
+          <p class="subtitle">
+            A discrete-event parking simulation with arrivals, departures, queueing,
+            and live analytics.
+          </p>
+        </div>
+        <div class="controls">
+          <label class="control">
+            <span>Scenario</span>
+            <select id="scenarioSelect">
+              <option value="balanced">Balanced</option>
+              <option value="busy">Busy</option>
+              <option value="peak">Peak Hour</option>
+            </select>
+          </label>
+          <label class="control">
+            <span>Speed</span>
+            <select id="speedSelect">
+              <option value="1">1x</option>
+              <option value="2">2x</option>
+              <option value="4">4x</option>
+            </select>
+          </label>
+          <div class="action-group">
+            <button id="startBtn" class="btn btn-primary">Start</button>
+            <button id="pauseBtn" class="btn">Pause</button>
+            <button id="resetBtn" class="btn">Reset</button>
+          </div>
+        </div>
+      </header>
+
+      <main class="dashboard">
+        <section class="stats-grid">
+          <article class="stat-card accent-blue">
+            <p>Simulation Clock</p>
+            <h2 id="clockValue">00:00</h2>
+          </article>
+          <article class="stat-card accent-green">
+            <p>Occupied</p>
+            <h2 id="occupiedValue">0</h2>
+          </article>
+          <article class="stat-card accent-orange">
+            <p>Available</p>
+            <h2 id="availableValue">0</h2>
+          </article>
+          <article class="stat-card accent-purple">
+            <p>Waiting Queue</p>
+            <h2 id="queueValue">0</h2>
+          </article>
+          <article class="stat-card accent-cyan">
+            <p>Utilization</p>
+            <h2 id="utilizationValue">0%</h2>
+          </article>
+          <article class="stat-card accent-pink">
+            <p>Events</p>
+            <h2 id="eventsValue">0</h2>
+          </article>
+        </section>
+
+        <section class="content-grid">
+          <article class="panel parking-panel">
+            <div class="panel-header">
+              <div>
+                <p class="eyebrow">Parking Area</p>
+                <h3>Slot Occupancy</h3>
+              </div>
+              <div class="legend">
+                <span><i class="dot occupied"></i> Occupied</span>
+                <span><i class="dot free"></i> Free</span>
+              </div>
+            </div>
+            <div id="parkingGrid" class="parking-grid"></div>
+          </article>
+
+          <article class="panel side-panel">
+            <div class="panel-header compact">
+              <div>
+                <p class="eyebrow">Live View</p>
+                <h3>Queue &amp; Analytics</h3>
+              </div>
+            </div>
+
+            <div class="queue-box">
+              <h4>Waiting Queue</h4>
+              <ul id="queueList" class="queue-list"></ul>
+            </div>
+
+            <div class="chart-box">
+              <h4>Occupancy Over Time</h4>
+              <canvas id="occupancyChart"></canvas>
+            </div>
+
+            <div class="log-box">
+              <h4>Event Log</h4>
+              <ul id="eventLog" class="event-log"></ul>
+            </div>
+          </article>
+        </section>
+      </main>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
